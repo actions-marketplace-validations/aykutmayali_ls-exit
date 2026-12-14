@@ -54,7 +54,7 @@ Bu yüzden Türkiye'deki SaaS, dijital ürün ve eklenti satıcıları başka bi
 1. **PayPal abonelikleri taşınmaz:** LS'deki PayPal aboneleri hiçbir sağlayıcıya kart gibi devredilemez. Yenileme tarihine göre e-posta + tekrar ödeme (re-subscribe) akışı kurmanız gerekir.
 2. **Eski lisans anahtarlarını kırmayın:** Masaüstü uygulama veya eklenti sattıysanız, kullanıcı cihazındaki `api.lemonsqueezy.com/v1/licenses/validate` çağrısı 31 Mart'ta hata verecek. Çözüm: LS'deki tüm anahtarları şimdiden export edip kendi uyumluluk endpoint'inizden doğrulamak ve güncelleme yayınlamak.
 3. **Çift-sağlayıcı (dual-run) dönemi:** Yeni müşterileri yeni MoR'a alırken, mevcut LS aboneleri için LS webhook'unu ve LS müşteri portalı linkini 31 Mart'a kadar canlı tutun. Kullanıcı tablonuzda `billing_provider` alanı tutun.
-4. **Otomatik kod taraması ile başlayın:** Koddaki tüm LS izlerini (JS/TS, Python, PHP, C#, Ruby) çıkarmak için açık kaynak **`ls-exit`** aracını kullanabilirsiniz:
+4. **Otomatik kod taraması ile başlayın:** Koddaki tüm LS izlerini (JS/TS, Python, PHP, C#, Ruby, Rust, Go, Swift, Kotlin) çıkarmak için açık kaynak **`ls-exit`** aracını kullanabilirsiniz:
 
 ```bash
 npx ls-exit scan . --target polar

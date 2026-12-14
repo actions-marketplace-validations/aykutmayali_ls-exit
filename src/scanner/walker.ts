@@ -16,6 +16,9 @@ export const DEFAULT_IGNORE_DIRS = new Set([
   "vendor",
   "bin",
   "obj",
+  ".build",
+  "Pods",
+  "DerivedData",
   "__pycache__",
   ".venv",
   "venv",
@@ -42,6 +45,11 @@ const EXT_TO_LANG: Record<string, LanguageKind> = {
   ".csproj": "csharp",
   ".rb": "ruby",
   ".erb": "ruby",
+  ".rs": "rust",
+  ".go": "go",
+  ".swift": "swift",
+  ".kt": "kotlin",
+  ".kts": "kotlin",
   ".html": "html_template",
   ".htm": "html_template",
   ".vue": "html_template",
@@ -96,6 +104,15 @@ export function detectLanguage(fileName: string): LanguageKind | null {
   return EXT_TO_LANG[ext] ?? null;
 }
 
+// Cargo keeps binary crate sources in src/bin, unlike .NET where bin is build output.
+function isCargoBinSource(parentDir: string, dirName: string): boolean {
+  return (
+    dirName === "bin" &&
+    path.basename(parentDir) === "src" &&
+    fs.existsSync(path.join(parentDir, "..", "Cargo.toml"))
+  );
+}
+
 export function walkRepository(
   rootPath: string,
   extraIgnoreDirs: string[] = [],
@@ -112,7 +129,10 @@ export function walkRepository(
     for (const entry of entries) {
       const fullPath = path.join(currentDir, entry.name);
       if (entry.isDirectory()) {
-        if (!ignored.has(entry.name)) {
+        const skip =
+          ignored.has(entry.name) &&
+          (extraIgnoreDirs.includes(entry.name) || !isCargoBinSource(currentDir, entry.name));
+        if (!skip) {
           visit(fullPath);
         }
         continue;

@@ -17,6 +17,10 @@ export type LanguageKind =
   | "php"
   | "csharp"
   | "ruby"
+  | "rust"
+  | "go"
+  | "swift"
+  | "kotlin"
   | "html_template"
   | "config_env";
 
