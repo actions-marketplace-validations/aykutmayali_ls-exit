@@ -1,6 +1,6 @@
 {
   "name": "ls-exit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Scan codebases for Lemon Squeezy usage before the March 31, 2027 shutdown, plus a provider-agnostic billing adapter and legacy license key compatibility server.",
   "license": "MIT",
   "author": "Aykut Mayali",
