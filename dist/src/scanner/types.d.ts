@@ -1,7 +1,7 @@
 export type Severity = "critical" | "high" | "medium" | "low";
 export type TargetProvider = "polar" | "paddle" | "creem" | "dodo" | "generic";
 export type FindingCategory = "license_keys" | "webhooks" | "api_calls" | "sdk_dependency" | "checkout_ui" | "customer_portal" | "env_config";
-export type LanguageKind = "js_ts" | "python" | "php" | "csharp" | "ruby" | "html_template" | "config_env";
+export type LanguageKind = "js_ts" | "python" | "php" | "csharp" | "ruby" | "rust" | "go" | "swift" | "kotlin" | "html_template" | "config_env";
 export interface ScanRule {
     id: string;
     title: string;

@@ -272,7 +272,7 @@ function main() {
         return 0;
     }
     if (args.includes("--version") || args.includes("-v")) {
-        console.log("0.1.0");
+        console.log("0.2.0");
         return 0;
     }
     const parsed = parseArgs(args);

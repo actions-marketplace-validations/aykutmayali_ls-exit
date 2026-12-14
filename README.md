@@ -14,7 +14,7 @@
 ## What's inside
 
 1. **Multi-language CLI Scanner (`npx ls-exit scan .`)**
-   - Scans **JS/TS, Python, PHP, C#/.NET, Ruby, HTML/Vue/Svelte/Astro, and `.env`/config files**.
+   - Scans **JS/TS, Python, PHP, C#/.NET, Ruby, Rust, Go, Swift, Kotlin, HTML/Vue/Svelte/Astro, and `.env`/config files**.
    - Flags license key API calls (`CRITICAL`), webhook event names & `X-Signature` / `X-Event-Name` checks, `api.lemonsqueezy.com/v1` endpoints, SDK imports (`@lemonsqueezy/lemonsqueezy.js`, Python, Laravel, C#, Ruby), `lemon.js` overlays, hardcoded checkout/billing URLs, and `LEMONSQUEEZY_*` env vars.
    - Outputs Markdown or JSON with `file:line`, effort estimate, and target-specific migration hints (`polar`, `paddle`, `creem`, `dodo`, `generic`).
 2. **Artifact Scanner (`npx ls-exit scan-artifacts ./dist`)**
@@ -33,7 +33,8 @@
    - `DualProviderRouter` to route new checkouts to Polar while continuing to accept legacy Lemon Squeezy `X-Signature` webhooks and customer portal lookups during the transition window.
 6. **Legacy License Key Compatibility Server (`LegacyLicenseCompatService`)**
    - Drop-in handler matching Lemon Squeezy's `POST /v1/licenses/validate`, `/activate`, and `/deactivate` JSON response shape.
-   - Imports exported Lemon Squeezy license keys (JSON or CSV) and optionally falls back to Polar's `/v1/customer-portal/license-keys/validate` for newly issued keys — so already-installed desktop apps, CLI tools, and plugins don't break on March 31, 2027.
+   - Imports exported Lemon Squeezy license keys (JSON or CSV) and optionally falls back to Polar's `/v1/customer-portal/license-keys/validate` for newly issued keys.
+   - **Installed apps need an update first.** If `api.lemonsqueezy.com` is hard-coded in your desktop app, CLI tool, or plugin, ship a version that calls your own domain, and get users to install it before March 31, 2027. Running this server alone does not fix copies that still call Lemon Squeezy.
 
 ## Quick start
 
@@ -74,7 +75,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aykutmayali/ls-exit@v0.1.0
+      - uses: aykutmayali/ls-exit@v0.2.0
         with:
           path: "."
           target: "polar"

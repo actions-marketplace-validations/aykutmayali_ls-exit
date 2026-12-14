@@ -304,7 +304,7 @@ function main(): number {
     return 0;
   }
   if (args.includes("--version") || args.includes("-v")) {
-    console.log("0.1.0");
+    console.log("0.2.0");
     return 0;
   }
   

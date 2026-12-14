@@ -8,7 +8,7 @@ export const SCAN_RULES: ScanRule[] = [
     category: "license_keys",
     severity: "critical",
     languages: "all",
-    pattern: /api\.lemonsqueezy\.com\/v1\/licenses\/(validate|activate|deactivate)/i,
+    pattern: /api\.lemonsqueezy\.com\/v1\/licenses\b(?:\/(validate|activate|deactivate))?/i,
     effortHours: 6,
     baseHint:
       "Calls to /v1/licenses/* will fail after March 31, 2027. Export existing keys and route validation through your own compatibility endpoint (see ls-exit LegacyLicenseCompatService) while issuing new keys on your target MoR.",

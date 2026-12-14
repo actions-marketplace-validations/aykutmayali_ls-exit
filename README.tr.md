@@ -14,7 +14,7 @@
 ## Neler İçerir?
 
 1. **Çok Dilli CLI Tarayıcı (`npx ls-exit scan .`)**
-   - **JS/TS, Python, PHP, C#/.NET, Ruby, HTML/Vue/Svelte/Astro ve `.env`/config dosyalarını** tarar.
+   - **JS/TS, Python, PHP, C#/.NET, Ruby, Rust, Go, Swift, Kotlin, HTML/Vue/Svelte/Astro ve `.env`/config dosyalarını** tarar.
    - Lisans anahtarı çağrılarını (`CRITICAL`), webhook olay adlarını ve `X-Signature` / `X-Event-Name` kontrollerini, `api.lemonsqueezy.com/v1` isteklerini, SDK import'larını, `lemon.js` script'lerini, sabit checkout/billing URL'lerini ve `LEMONSQUEEZY_*` ortam değişkenlerini raporlar.
    - `dosya:satır`, tahmini efor (saat) ve hedef sağlayıcıya (`polar`, `paddle`, `creem`, `dodo`, `generic`) özel göç ipuçlarıyla **Markdown** veya **JSON** çıktı üretir.
 2. **Artifact Tarayıcı (`npx ls-exit scan-artifacts ./dist`)**
@@ -33,7 +33,8 @@
    - `DualProviderRouter`: Yeni satışları Polar'a yönlendirirken, mevcut Lemon Squeezy abonelerinin `X-Signature` webhook'larını ve müşteri portalı linklerini kesintisiz yönetir.
 6. **Eski Lisans Anahtarı Uyumluluk Sunucusu (`LegacyLicenseCompatService`)**
    - Lemon Squeezy'nin `POST /v1/licenses/validate`, `/activate` ve `/deactivate` JSON formatıyla birebir uyumlu endpoint sağlar.
-   - Lemon Squeezy'den dışa aktarılan lisans anahtarlarını (JSON/CSV) yükler ve yeni anahtarlar için opsiyonel olarak Polar'a (`/v1/customer-portal/license-keys/validate`) yönlendirir — böylece kullanıcı cihazlarındaki masaüstü uygulama ve eklentiler 31 Mart 2027 sonrası bozulmaz.
+   - Lemon Squeezy'den dışa aktarılan lisans anahtarlarını (JSON/CSV) yükler ve yeni anahtarlar için opsiyonel olarak Polar'a (`/v1/customer-portal/license-keys/validate`) yönlendirir.
+   - **Kurulu uygulamalar önce güncelleme almalı.** Masaüstü uygulamanızda, CLI aracınızda veya eklentinizde `api.lemonsqueezy.com` adresi gömülüyse, kendi domain'inizi çağıran bir sürüm yayınlayın ve kullanıcıların bunu 31 Mart 2027'den önce yüklemesini sağlayın. Bu sunucu tek başına, hâlâ Lemon Squeezy'yi çağıran kopyaları düzeltmez.
 
 ## Hızlı Başlangıç
 
